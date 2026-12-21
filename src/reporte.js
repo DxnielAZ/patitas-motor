@@ -1,4 +1,4 @@
-const RegistroClinico = require('./RegistroClinico');
+const RegistroClinico = require('./dominio/RegistroClinico');
 
 const registro = new RegistroClinico();
 registro.registrarAtencion('Lola', { fecha: '02/02', motivo: 'Vacunación anual', veterinario: 'Dra. Ríos', costo: 85000 });
@@ -10,6 +10,8 @@ registro.registrarAtencion('Toby', { fecha: '05/04', motivo: 'Vacunación anual'
 registro.registrarAtencion('Mía', { fecha: '18/02', motivo: 'Esterilización', veterinario: 'Dra. Ríos', costo: 280000 });
 registro.registrarAtencion('Mía', { fecha: '25/02', motivo: 'Control posquirúrgico', veterinario: 'Dra. Ríos', costo: 0 });
 
+module.exports = registro;
+if (require.main === module) {
 console.log('REPORTE CLÍNICO DE PATITAS');
 for (const [mascota, historial] of registro.historiales) {
     console.log('\nHistorial de ' + mascota);
@@ -30,4 +32,6 @@ for (const [mascota, historial] of registro.historiales) {
     console.log('Número de atenciones: ' + historial.obtenerTamanio());
     console.log('Costo total: $' + total.toLocaleString('es-CO'));
     console.log('Última vacunación: ' + (vacunacion === null ? 'sin registro' : vacunacion.fecha));
+}
+
 }

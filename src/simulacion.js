@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
-const Recepcion = require('./Recepcion');
-const Editor = require('./Editor');
+const Recepcion = require('./dominio/Recepcion');
+const Editor = require('./dominio/Editor');
 const llegadas = [
     { horaLlegada: 480, mascota: 'Toby', tipo: 'General', motivo: 'Control de vacunas' },
     { horaLlegada: 485, mascota: 'Max', tipo: 'General', motivo: 'Revisión de piel' },
@@ -48,11 +48,14 @@ for (const resultado of resultados) {
 }
 console.log('Espera promedio urgencias:', (sumaUrgencias / cantidadUrgencias).toFixed(2), 'min');
 console.log('Espera promedio generales:', (sumaGenerales / cantidadGenerales).toFixed(2), 'min');
+if (require.main === module) {
 console.log('\nHISTORIALES DE LA MAÑANA');
 for (const [mascota, historial] of editor.registro.historiales) {
     console.log(mascota, '- atenciones:', historial.obtenerTamanio());
     historial.recorrer(a => console.log(`${a.horaInicio}–${a.horaFin} | ${a.motivo}`));
 }
+}
+module.exports = { editor, resultados };
 assert.deepEqual(resultados.map(r => r.mascota), ['Toby','Luna','Kira','Rocky','Max','Simón','Nala']);
 assert.deepEqual(resultados.map(r => r.espera), [0,10,15,0,75,80,80]);
 assert.equal(editor.registro.historiales.size, 7);
