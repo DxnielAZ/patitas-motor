@@ -1,4 +1,4 @@
-const Nodo = require('../src/Nodo');
+const Nodo = require('../src/estructuras/Nodo');
 
 const nodo1 = new Nodo({ fecha: '02/02', motivo: 'Vacunación anual', veterinario: 'Dra. Ríos', costo: 85000 });
 const nodo2 = new Nodo({ fecha: '15/03', motivo: 'Control de peso', veterinario: 'Dr. Gómez', costo: 40000 });
@@ -31,3 +31,8 @@ while (actual !== null) {
     console.log(actual.dato);
     actual = actual.siguiente;
 }
+const assert = require('node:assert/strict');
+assert.equal(cabeza.siguiente, null);
+assert.equal(nodo2.siguiente, nodo3);
+assert.equal(nodo3.siguiente, null);
+assert.equal(total, 275000);
